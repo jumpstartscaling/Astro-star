@@ -76,5 +76,40 @@
     }
   ],
   "boundaries": [],
-  "lineage": []
+  "lineage": [],
+  "source_review": {
+    "repository_id": 1189002538,
+    "repository": "jumpstartscaling/Astro-star",
+    "revision": "90b8b9087495324ed2570ba8b2fe4f682f92ddec",
+    "tree": "252d27a2f28236140b77ade74b8961110b9c0adb",
+    "source": "https://github.com/jumpstartscaling/Astro-star/tree/90b8b9087495324ed2570ba8b2fe4f682f92ddec",
+    "tracked_paths": 2,
+    "operations": [],
+    "skills": [
+      "Repository identification",
+      "Git tree reconciliation",
+      "Dossier verification"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
+      "Python 3"
+    ],
+    "commands": [
+      {
+        "purpose": "Confirm the reviewed tree",
+        "command": "git rev-parse 90b8b9087495324ed2570ba8b2fe4f682f92ddec^{tree}"
+      },
+      {
+        "purpose": "Count tracked entries",
+        "command": "git ls-tree -r -z --name-only 90b8b9087495324ed2570ba8b2fe4f682f92ddec | python3 -c \"import sys; print(sys.stdin.buffer.read().count(bytes([0])))\""
+      },
+      {
+        "purpose": "Check the dossier JSON",
+        "command": "python3 -m json.tool docs/dossier/atlas.json >/dev/null && python3 -m json.tool docs/dossier/coverage.json >/dev/null"
+      }
+    ],
+    "usage": "inventory only",
+    "deployment_verified": false
+  }
 }
